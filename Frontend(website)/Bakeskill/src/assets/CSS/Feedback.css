@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+
+body {
+  margin: 0;
+  background-color: #fdfaf5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.main-content-box {
+  background-color: #ffffff;
+  border-top: 8px solid #fd7e14;
+}
+
+.color-orange { color: #fd7e14; }
+.color-dark { color: #2d2d2d; }
+
+/* CUSTOM SCROLLBAR */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #fd7e14;
+  border-radius: 10px;
+}
+
+/* BUBBLE UI */
+.bubble-wrapper {
+  width: 320px;
+}
+
+.feedback-bubble {
+  background: #fff;
+  padding: 25px;
+  border-radius: 30px 30px 30px 5px;
+  box-shadow: 0 10px 25px rgba(253, 126, 20, 0.05);
+  border-left: 5px solid #fd7e14;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s ease;
+}
+
+.bubble-text {
+  font-size: 0.9rem;
+  color: #444;
+  font-style: italic;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.bubble-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #fd7e14;
+}
+
+.bubble-name { font-weight: 700; font-size: 0.85rem; }
+
+/* STARS & RATING */
+.star-filled { color: #ffc107; margin-right: 2px; }
+.star-empty { color: #e0e0e0; margin-right: 2px; }
+.interactive-rating { font-size: 2rem; cursor: pointer; }
+.rating-star { color: #eee; transition: 0.2s; }
+.rating-star.active { color: #ffc107; }
+
+/* FORM */
+.form-container-clean { background: #fff; border-radius: 25px; }
+.minimal-input {
+  border: none;
+  border-bottom: 2px solid #eee;
+  border-radius: 0;
+  box-shadow: none !important;
+}
+.minimal-input:focus { border-bottom-color: #fd7e14; }
+.btn-bakeskill {
+  background: #fd7e14;
+  color: #fff;
+  border-radius: 10px;
+  border: none;
+}
+
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+}
+.scroll-snap-align {
+  scroll-snap-align: start;
+}

@@ -1,0 +1,48 @@
+/* PAGE */
+.gallery-page {
+  background-color: #fff8f5;
+  min-height: 100vh;
+  padding: 50px 0;
+}
+
+/* TITLE */
+.gallery-page h2 {
+  color: #e85d25;
+  font-weight: bold;
+  font-size: 36px;
+}
+
+/* IMAGE */
+.success-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: 0.4s;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* HOVER */
+.success-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+/* SPACING */
+.col-md-4 {
+  margin-bottom: 20px;
+}
+
+
+/* GAP BETWEEN IMAGES */
+.row > div {
+  margin-bottom: 25px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .success-img {
+    height: 200px;
+  }
+}

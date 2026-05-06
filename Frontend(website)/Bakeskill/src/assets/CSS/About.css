@@ -1,0 +1,298 @@
+/* HERO */
+
+.about-hero{
+  background: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+  url("../images/About/about.jpg");
+  background-size:cover;
+  background-position:center;
+  padding:100px 0;
+  height:450px;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.about-hero h1{
+  font-size:48px;
+  font-weight:bold;
+  animation: zoompluse 3s infinite;
+}
+.hero-content p{
+  font-size:18px;
+  
+}
+@keyframes zoompluse{
+  0%{
+    transform: scale(1);
+  }
+  50%{
+    transform: scale(1.05);
+  }
+  100%{
+    transform: scale(1);
+  }
+}
+
+/* WHY SECTION */
+
+.why-section{
+  background:#f8f9fa;
+}
+
+/* ICON */
+
+.feature-icon{
+  font-size:60px;
+  color:#e85d25;
+  margin-bottom:15px;
+}
+
+
+/* COURSE CARDS */
+
+.course-card{
+  background:white;
+  padding:30px;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:0.3s;
+}
+
+.course-card:hover{
+  transform:translateY(-5px);
+}
+
+.course-card h4{
+  color:#e85d25;
+  margin-bottom:15px;
+}
+
+/* BUTTON */
+
+.orange-btn{
+  background-color:#e85d25 !important;
+  border:none !important;
+  color:white !important;
+  padding:10px 20px;
+  border-radius:5px;
+}
+
+.orange-btn:hover{
+  background-color:#d94d1a !important;
+}
+
+.trainer-section {
+  background-color: #f8f8f8;
+}
+
+.trainer-title {
+  color: #ff6b00;
+  font-weight: bold;
+}
+
+.trainer-row {
+  gap: 20px;
+}
+
+/* IMAGE CONTROL */
+.trainer-img {
+  width: 250px;
+  max-height: 250px;   /* control height */
+  object-fit: cover;   /* crop nicely */
+  border-radius: 10px;
+}
+
+/* TEXT SIDE */
+.trainer-info {
+  padding:  20px;
+}
+
+.trainer-info h3 {
+  color: #ff6b00;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.trainer-degree {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.trainer-info p {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+  .trainer-img {
+    max-height: 300px;
+    margin-bottom: 20px;
+  }
+
+  .trainer-info {
+    text-align: center;
+    padding: 0;
+  }
+}
+
+
+/* SECTION BACKGROUND */
+.why-section {
+  background: #f8f9fa;
+}
+
+/* HEADING */
+.why-section h2 {
+  font-weight: bold;
+  color: #e85d25;
+}
+
+/* CARD DESIGN */
+.about-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  height: 100%;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.about-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ICON STYLE */
+.feature-icon {
+  font-size: 55px;
+  color: #e85d25;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+/* ICON HOVER */
+.about-card:hover .feature-icon {
+  transform: scale(1.2);
+}
+
+/* TITLE */
+.about-card h5 {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* TEXT */
+.about-card p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .about-card {
+    margin-bottom: 20px;
+  }
+}
+
+/* IMAGE CONTAINER */
+.trainer-images{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap; /* mobile responsive */
+}
+
+
+
+/* CERTIFICATE IMAGE */
+.certificate-img{
+  width:500px;
+  height:300px;
+  object-fit:cover;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* HOVER EFFECT */
+.trainer-img:hover,
+.certificate-img:hover{
+  transform:scale(1.05);
+  transition:0.3s;
+}
+
+/* MOBILE */
+@media (max-width:768px){
+  .trainer-img,
+  .certificate-img{
+    width:100%;
+    height:auto;
+  }
+}
+
+/* SUCCESS SECTION */
+.success-section{
+  padding:60px 0;
+  background:#fff8f5;
+}
+
+/* TITLE */
+.success-title{
+  font-size:32px;
+  font-weight:bold;
+  color:#e85d25;
+  margin-bottom:40px;
+}
+
+
+/* MOBILE */
+@media (max-width:768px){
+  .video-card{
+    margin-bottom:20px;
+  }
+}
+
+
+/* VIDEO CARD */
+.video-card{
+  background:white;
+  padding:15px;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  text-align:center;
+  transition:0.3s;
+  height:100%;
+}
+
+/* NORMAL VIDEO */
+.video-player{
+  width:100%;
+  height:220px;
+  border-radius:10px;
+  object-fit:cover;
+  transition:0.4s ease;
+  cursor:pointer;
+}
+
+/* CLICK केल्यावर */
+.active-video{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  width:50%;
+  height:70%;
+  z-index:999;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}

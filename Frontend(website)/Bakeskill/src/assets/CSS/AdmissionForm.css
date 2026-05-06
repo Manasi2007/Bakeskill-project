@@ -1,0 +1,143 @@
+/* BACKGROUND */
+
+body{
+background:#fdf8f5;
+font-family:Arial, sans-serif;
+}
+
+
+/* NAVBAR */
+
+.navbar{
+background:#fff;
+}
+
+.navbar a{
+color:#000 !important;
+font-weight:bold;
+}
+
+
+/* HEADER BOX */
+
+.header-box{
+background:#fff;
+border:2px solid #000;
+padding:15px;
+border-radius:6px;
+}
+
+
+/* TABLE */
+
+table{
+background:#fff;
+border:1px solid #000;
+}
+
+.table td{
+vertical-align:middle;
+border:1px solid #000;
+}
+
+.table th{
+border:1px solid #000;
+background:#fff;
+}
+
+
+/* CARD */
+
+.card{
+border:none;
+background:#fff;
+}
+
+
+/* CARD HEADER */
+
+.card-header{
+background:#fff;
+color:#000;
+border-bottom:2px solid #000;
+}
+
+
+/* BUTTON MAIN COLOR */
+
+.btn-primary{
+background:#e85d25;
+border:none;
+}
+
+.btn-primary:hover{
+background:#c94b1c;
+}
+
+
+/* CUSTOM BUTTON */
+
+.btn-brown{
+background:#e85d25;
+color:#fff;
+border:none;
+}
+
+.btn-brown:hover{
+background:#c94b1c;
+color:#fff;
+}
+
+
+/* DOWNLOAD BUTTON */
+
+.btn-dark{
+background:#e85d25;
+border:none;
+}
+
+.btn-dark:hover{
+background:#c94b1c;
+}
+
+
+/* CHECKBOX */
+
+.form-check-input:checked{
+background-color:#e85d25;
+border-color:#e85d25;
+}
+
+
+/* PREVIEW BOX */
+
+.preview-box{
+background:#fff;
+border:2px solid #000;
+padding:20px;
+border-radius:6px;
+}
+
+
+/* INPUT BOX */
+
+input,
+textarea,
+select{
+border:1px solid #000 !important;
+}
+
+
+/* PRINT */
+
+@media print{
+
+button{
+display:none;
+}
+
+body{
+background:white;
+}
+
+}

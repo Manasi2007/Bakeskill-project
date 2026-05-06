@@ -1,0 +1,68 @@
+/* Banner */
+.cookie-banner {
+  height: 300px;
+  background-size: cover;
+  background-position: center;
+}
+
+.banner-text {
+  color: white;
+  text-align: center;
+  padding-top: 100px;
+  background: rgba(0, 0, 0, 0.5);
+  height: 100%;
+}
+
+/* WHAT YOU WILL LEARN CARDS */
+.learn-card {
+  display: flex;
+  align-items: center;
+  background: #f1f1f1;
+  padding: 18px 20px;
+  border-radius: 18px;
+  transition: 0.3s;
+}
+
+.learn-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ICON */
+.icon-circle {
+  width: 55px;
+  height: 55px;
+  background: linear-gradient(135deg,#e85d25,#ff8a50);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 22px;
+  margin-right: 15px;
+  box-shadow: 0 8px 18px rgba(255, 106, 0, 0.3);
+}
+
+/* Training */
+.training-card {
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.price {
+  color: #ff5722;
+  font-weight: bold;
+}
+
+.register-btn {
+  background: #ff5722;
+  border: none;
+  margin-top: auto;
+}
+
+/* Highlights */
+.highlight {
+  background: #f8f9fa;
+  padding: 10px;
+  border-radius: 8px;
+}

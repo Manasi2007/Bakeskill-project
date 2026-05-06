@@ -1,0 +1,88 @@
+/* 🔥 Banner */
+.training-banner {
+  height: 65vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.banner-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.hero-btn {
+  background: #cf4f1d;
+  border: none;
+}
+
+.hero-btn:hover {
+  background: #a93e16;
+}
+
+/* 🔥 MAIN TITLE */
+.main-title {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+/* 🔥 COMMON CARD STYLE */
+.info-card,
+.price-card,
+.highlight-card {
+  background: #fff7f2;
+  border-radius: 15px;
+  border: none;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+  height: 100%;
+}
+
+/* 🔥 HOVER EFFECT */
+.info-card:hover,
+.price-card:hover,
+.highlight-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* 🔥 INFO ITEMS */
+.info-item {
+  display: flex;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.info-icon {
+  margin-right: 10px;
+  color: #cf4f1d;
+}
+
+/* 🔥 BUTTON */
+.register-btn {
+  background: #cf4f1d !important;
+  color: white !important;
+  border: none !important;
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+.register-btn:hover {
+  background: #a93e16 !important;
+}
+
+/* 🔥 HIGHLIGHTS */
+.highlight-card {
+  text-align: center;
+  font-weight: 500;
+}
