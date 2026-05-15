@@ -6,37 +6,49 @@ const cors = require("cors");
 const path = require("path");
 const fs = require("fs");
 
+// ROUTES
 const admissionRoutes = require("./routes/admissionRoutes");
-const facilityRoutes = require("./routes/facilityRoutes"); 
-
+const facilityRoutes = require("./routes/facilityRoutes");
+const successStoryRoutes = require("./routes/successStoryRoutes");
+const bakeSkillRoute = require("./routes/bakeskillRoute");
 
 const app = express();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Static folder for files
+// Static folders
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/images", express.static(path.join(__dirname, "images")));
+app.use("/successUploads", express.static(path.join(__dirname, "successUploads")));
 
-// Create uploads folder
-const uploadPath = path.join(__dirname, "uploads");
-if (!fs.existsSync(uploadPath)) {
-  fs.mkdirSync(uploadPath);
-}
+// Create folders if not exist
+const folders = ["uploads", "images", "successUploads"];
 
-// MongoDB Connection
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("✅ MongoDB Connected"))
-  .catch(err => console.log("❌ DB Error:", err));
+folders.forEach((folder) => {
+  const p = path.join(__dirname, folder);
+  if (!fs.existsSync(p)) {
+    fs.mkdirSync(p);
+  }
+});
 
-// Routes
+// ROUTES (IMPORTANT FIX HERE)
 app.use("/api/admission", admissionRoutes);
-app.use("/api/facilities", facilityRoutes); 
+app.use("/api/facilities", facilityRoutes);   // ✅ FIXED
+app.use("/api/success-story", successStoryRoutes);
+app.use("/api/bakeskills", bakeSkillRoute);
 
-// Server start
+// MongoDB
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => console.log("✅ MongoDB Connected"))
+  .catch((err) => console.log("❌ DB Error:", err));
+
+// Server
 const PORT = process.env.PORT || 8000;
+
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
 });

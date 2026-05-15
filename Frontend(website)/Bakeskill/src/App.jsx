@@ -39,7 +39,7 @@ function App() {
 
         {/* ✅ Facilities */}
         <Route path="/Facilities" element={<Facilities />} />
-        <Route path="/Facility/:id" element={<FacilityDetails />} /> {/* 👈 ADD THIS */}
+        <Route path="/Facility/:facility" element={<FacilityDetails />} /> {/* 👈 ADD THIS */}
 
         <Route path="/contact" element={<Contact />} />
 

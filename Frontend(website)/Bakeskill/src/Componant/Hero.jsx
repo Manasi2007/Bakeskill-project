@@ -20,7 +20,7 @@ function Hero() {
             </p>
 
             <div className="hero-buttons">
-               <Link to="/AdmissionForm">
+               <Link to="/admission">
               <Button className="hero-btn-primary">
                 Apply for Admission
               </Button>

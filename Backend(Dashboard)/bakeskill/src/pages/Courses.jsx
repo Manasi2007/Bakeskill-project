@@ -1,112 +1,421 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
-import { Container, Card } from "react-bootstrap";
-import { FaBook } from "react-icons/fa";
+import { useState, useEffect } from "react";
 
-const Courses = () => {
+import CourseForm from "../pages/CourseForm";
 
-  const [students, setStudents] = useState([]);
+export default function Courses() {
 
-  useEffect(() => {
-    fetchStudents();
-  }, []);
+  const [courses, setCourses] =
+    useState([]);
 
- const fetchStudents = async () => {
-  try {
-    const res = await axios.get("http://localhost:8000/api/admission");
+  const [showForm, setShowForm] =
+    useState(false);
 
-    console.log("COURSES DATA:", res.data); // 👈 debug
+  const [editCourse, setEditCourse] =
+    useState(null);
 
-    // ✅ FIX
-    if (Array.isArray(res.data)) {
-      setStudents(res.data);
-    } else if (Array.isArray(res.data.data)) {
-      setStudents(res.data.data);
-    } else {
-      setStudents([]);
-    }
+  const API =
+    "http://localhost:8000/api/bakeskills";
 
-  } catch (error) {
-    console.log("Error fetching students:", error);
-  }
-};
+  // FETCH COURSES
+  const getCourses = () => {
 
-  const courses = [
-    { name: "Yeast Product Training", duration: "2 Weeks" },
-    { name: "Puff Product Training", duration: "2 Weeks" },
-    { name: "Biscuit and cookies Training", duration: "3 Weeks" },
-    { name: "Cakes Training", duration: "1 Week" }
-  ];
+    fetch(API)
 
-  const getStudentCount = (courseName) => {
-    return students.filter(
-      (s) =>
-        s.course &&
-        s.course.toLowerCase().includes(courseName.split(" ")[0].toLowerCase())
-    ).length;
+      .then((res) => res.json())
+
+      .then((data) => {
+
+        const staticCourses = [
+
+          {
+            _id: "1",
+            name: "Yeast Products 🥖",
+            description: "Learn breads and buns",
+            image: "yeastImg.jpg",
+            static: true
+          },
+
+          {
+            _id: "2",
+            name: "Cookies 🍪",
+            description: "Crunchy cookies",
+            image: "cookiesImg.jpg",
+            static: true
+          },
+
+          {
+            _id: "3",
+            name: "Puff 🥐",
+            description: "Puff pastry",
+            image: "puffImg.jpg",
+            static: true
+          },
+
+          {
+            _id: "4",
+            name: "Cakes 🎂",
+            description: "Professional cakes",
+            image: "cakeImg.jpg",
+            static: true
+          }
+        ];
+
+        setCourses([
+          ...staticCourses,
+          ...data
+        ]);
+      });
   };
 
-  const maxStudents =
-    Math.max(...courses.map((c) => getStudentCount(c.name))) || 1;
+  useEffect(() => {
+
+    getCourses();
+
+  }, []);
+
+  // SAVE COURSE
+  const saveCourse = async (formData) => {
+
+    if (editCourse) {
+
+      await fetch(
+        `${API}/${editCourse._id}`,
+        {
+          method: "PUT",
+          body: formData
+        }
+      );
+
+    } else {
+
+      await fetch(
+        `${API}/add`,
+        {
+          method: "POST",
+          body: formData
+        }
+      );
+    }
+
+    setEditCourse(null);
+
+    setShowForm(false);
+
+    getCourses();
+  };
+
+  // DELETE COURSE
+  const deleteCourse = async (
+    id,
+    isStatic
+  ) => {
+
+    if (isStatic) {
+
+      alert(
+        "Default courses cannot be deleted 😄"
+      );
+
+      return;
+    }
+
+    const confirmDelete =
+      window.confirm(
+        "Are you sure you want to delete this course?"
+      );
+
+    if (!confirmDelete) return;
+
+    await fetch(
+      `${API}/${id}`,
+      {
+        method: "DELETE"
+      }
+    );
+
+    getCourses();
+  };
 
   return (
-    <Container fluid className="p-4" style={{ background: "#f5f7fa", minHeight: "100vh" }}>
 
-      <h2 className="mb-4">Courses</h2>
+    <div style={{ padding: "30px" }}>
 
-      <Card className="shadow p-4" style={{ borderRadius: "15px", maxWidth: "750px" }}>
-        <h4 className="mb-4">Course Admissions</h4>
+      <div style={styles.header}>
 
-        {courses.map((c, index) => {
-          const count = getStudentCount(c.name);
-          const percent = (count / maxStudents) * 100;
+        <h1 style={styles.heading}>
+          Baking Courses Dashboard 🎂
+        </h1>
 
-          return (
-            <div key={index} className="mb-4">
+        <button
 
-              {/* 🔥 TOP ROW */}
-              <div className="d-flex justify-content-between align-items-center">
-                
-                <div className="d-flex align-items-center gap-2">
-                  <FaBook color={index % 2 === 0 ? "#2563eb" : "#ff5722"} />
-                  <span style={{ fontWeight: "500" }}>{c.name}</span>
-                </div>
+          style={styles.addBtn}
 
-                <span style={{ fontWeight: "500" }}>
-                  {count} ({Math.round(percent)}%)
-                </span>
+          onClick={() => {
 
-              </div>
+            setEditCourse(null);
 
-              {/* 🔥 PROGRESS BAR */}
-              <div
-                style={{
-                  height: "10px",
-                  background: "#e0e0e0",
-                  borderRadius: "6px",
-                  marginTop: "8px",
-                  overflow: "hidden"
-                }}
-              >
-                <div
-                  style={{
-                    width: `${percent}%`,
-                    height: "100%",
-                    background:
-                      index % 2 === 0 ? "#2563eb" : "#ff5722",
-                    borderRadius: "6px",
-                    transition: "0.6s ease"
-                  }}
-                ></div>
-              </div>
+            setShowForm(true);
+          }}
+        >
+          ➕ Add Course
+        </button>
 
-            </div>
-          );
-        })}
-      </Card>
+      </div>
 
-    </Container>
+      {/* TABLE */}
+      <div style={styles.tableContainer}>
+
+        <table style={styles.table}>
+
+          <thead>
+
+            <tr style={styles.headRow}>
+
+              <th style={styles.th}>
+                Course
+              </th>
+
+              <th style={styles.th}>
+                Description
+              </th>
+
+              <th style={styles.th}>
+                Image
+              </th>
+
+              <th style={styles.th}>
+                Action
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            {courses.map((course) => (
+
+              <tr key={course._id}>
+
+                <td style={styles.td}>
+                  {course.name}
+                </td>
+
+                <td style={styles.td}>
+                  {course.description}
+                </td>
+
+                <td style={styles.td}>
+
+                  <img
+
+                    src={
+                      course.static
+
+                        ? `/src/assets/${course.image}`
+
+                        : `http://localhost:8000/uploads/${course.image}`
+                    }
+
+                    alt={course.name}
+
+                    style={styles.image}
+                  />
+
+                </td>
+
+                <td style={styles.td}>
+
+                  {!course.static && (
+
+                    <>
+
+                      {/* EDIT */}
+                      <button
+
+                        style={styles.editBtn}
+
+                        onClick={() => {
+
+                          setEditCourse(course);
+
+                          setShowForm(true);
+                        }}
+                      >
+                        ✏ Edit
+                      </button>
+
+                      {/* DELETE */}
+                      <button
+
+                        style={styles.deleteBtn}
+
+                        onClick={() =>
+                          deleteCourse(
+                            course._id,
+                            course.static
+                          )
+                        }
+                      >
+                        Delete
+                      </button>
+
+                    </>
+
+                  )}
+
+                </td>
+
+              </tr>
+            ))}
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      {/* FORM */}
+      {showForm && (
+
+        <CourseForm
+
+          editCourse={editCourse}
+
+          onClose={() =>
+            setShowForm(false)
+          }
+
+          onSave={saveCourse}
+        />
+      )}
+
+    </div>
   );
-};
+}
 
-export default Courses;
+const styles = {
+
+  header: {
+
+    display: "flex",
+
+    justifyContent: "space-between",
+
+    alignItems: "center",
+
+    marginBottom: "20px"
+  },
+
+  heading: {
+
+    color: "#cf4f1d",
+
+    fontWeight: "bold"
+  },
+
+  addBtn: {
+
+    background:
+      "linear-gradient(90deg,#cf4f1d,#a93e16)",
+
+    border: "none",
+
+    color: "white",
+
+    padding: "12px 20px",
+
+    borderRadius: "12px",
+
+    fontWeight: "bold",
+
+    cursor: "pointer"
+  },
+
+  tableContainer: {
+
+    background: "#fff",
+
+    borderRadius: "20px",
+
+    padding: "20px",
+
+    boxShadow:
+      "0 10px 30px rgba(0,0,0,0.1)"
+  },
+
+  table: {
+
+    width: "100%",
+
+    borderCollapse: "collapse"
+  },
+
+  headRow: {
+
+    background:
+      "linear-gradient(90deg,#cf4f1d,#a93e16)",
+
+    color: "white"
+  },
+
+  th: {
+
+    padding: "18px",
+
+    textAlign: "center"
+  },
+
+  td: {
+
+    padding: "18px",
+
+    textAlign: "center",
+
+    borderBottom:
+      "1px solid #eee"
+  },
+
+  image: {
+
+    width: "110px",
+
+    height: "80px",
+
+    borderRadius: "12px",
+
+    objectFit: "cover"
+  },
+
+  editBtn: {
+
+    background: "#28a745",
+
+    border: "none",
+
+    color: "white",
+
+    padding: "10px 15px",
+
+    borderRadius: "10px",
+
+    marginRight: "10px",
+
+    cursor: "pointer"
+  },
+
+  deleteBtn: {
+
+    background: "#cf4f1d",
+
+    border: "none",
+
+    color: "white",
+
+    padding: "10px 15px",
+
+    borderRadius: "10px",
+
+    cursor: "pointer"
+  }
+};

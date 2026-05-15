@@ -1,6 +1,18 @@
-import React from "react";
-import { Container, Card, Row, Col, Button } from "react-bootstrap";
+import React, {
+  useEffect,
+  useState
+} from "react";
+
+import {
+  Container,
+  Card,
+  Row,
+  Col,
+  Button
+} from "react-bootstrap";
+
 import { Link } from "react-router-dom";
+
 import "../../assets/CSS/Courses.css";
 
 import yeastImg from "../../assets/images/Courses/yeastImg.jpg";
@@ -11,31 +23,83 @@ import banner from "../../assets/images/Courses/banner.jpg";
 
 const Courses = () => {
 
-  const courses = [
+  // DYNAMIC COURSES
+  const [courses, setCourses] =
+    useState([]);
+
+  // API
+  const API =
+    "http://localhost:8000/api/bakeskills";
+
+  // FETCH DATA
+  const getCourses = async () => {
+
+    try {
+
+      const res =
+        await fetch(API);
+
+      const data =
+        await res.json();
+
+      setCourses(data);
+
+    } catch (err) {
+
+      console.log(err);
+    }
+  };
+
+  useEffect(() => {
+
+    getCourses();
+
+  }, []);
+
+  // ALL COURSES
+  const allCourses = [
+
+    // STATIC COURSES
     {
       title: "Yeast Products 🥖",
       img: yeastImg,
       link: "/yeast",
       desc: "Learn breads and buns"
     },
+
     {
       title: "Cookies 🍪",
       img: cookiesImg,
       link: "/cookies",
       desc: "Crunchy cookies"
     },
+
     {
       title: "Puff 🥐",
       img: puffImg,
       link: "/puff",
       desc: "Puff pastry"
     },
+
     {
       title: "Cakes 🎂",
       img: cakeImg,
       link: "/cake",
       desc: "Professional cakes"
-    }
+    },
+
+    // DYNAMIC COURSES
+    ...courses.map((course) => ({
+
+      title: course.name,
+
+      img:
+        `http://localhost:8000/uploads/${course.image}`,
+
+      link: "#",
+
+      desc: course.description
+    }))
   ];
 
   return (
@@ -50,11 +114,11 @@ const Courses = () => {
         </div>
       </div>
 
-      {/* 4 Courses */}
+      {/* Courses */}
       <Container className="my-5">
         <Row className="g-4">
 
-          {courses.map((course, index) => (
+          {allCourses.map((course, index) => (
             <Col md={6} lg={3} key={index}>
               <Card className="course-card h-100">
 
@@ -65,6 +129,7 @@ const Courses = () => {
 
                 <Card.Body className="text-center">
                   <h4>{course.title}</h4>
+
                   <p>{course.desc}</p>
 
                   <Button
@@ -74,6 +139,7 @@ const Courses = () => {
                   >
                     Learn More
                   </Button>
+
                 </Card.Body>
 
               </Card>
@@ -91,7 +157,10 @@ const Courses = () => {
           <Col md={6} lg={4}>
             <Card className="course-card h-100 p-4">
               <Card.Body>
-                <h4 className="text-center">Basic Level 👶</h4>
+
+                <h4 className="text-center">
+                  Basic Level 👶
+                </h4>
 
                 <p>
                   Learn baking from scratch. Understand basic ingredients,
@@ -107,9 +176,11 @@ const Courses = () => {
                   <li>✔ Price: ₹6000/-</li>
                 </ul>
 
-                {/* ✅ FIX HERE */}
                 <div className="text-center">
-                  <Link to="/training" className="btn course-btn">
+                  <Link
+                    to="/training"
+                    className="btn course-btn"
+                  >
                     Explore
                   </Link>
                 </div>
@@ -122,7 +193,10 @@ const Courses = () => {
           <Col md={6} lg={4}>
             <Card className="course-card h-100 p-4">
               <Card.Body>
-                <h4 className="text-center">Advanced Level 🔥</h4>
+
+                <h4 className="text-center">
+                  Advanced Level 🔥
+                </h4>
 
                 <p>
                   Take your skills to the next level. Learn professional baking
@@ -138,9 +212,11 @@ const Courses = () => {
                   <li>✔ Price: ₹7500/-</li>
                 </ul>
 
-                {/* ✅ FIX HERE */}
                 <div className="text-center">
-                  <Link to="/training" className="btn course-btn" >
+                  <Link
+                    to="/training"
+                    className="btn course-btn"
+                  >
                     Explore
                   </Link>
                 </div>

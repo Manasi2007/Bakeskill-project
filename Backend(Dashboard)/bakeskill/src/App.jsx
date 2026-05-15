@@ -6,10 +6,14 @@ import Sidebar from "./components/Sidebar";
 
 import Dashboard from "./pages/Dashboard";
 import Courses from "./pages/Courses";
+import AddFacility from "./pages/AddFacility";
+import CourseForm from "./pages/CourseForm";
 import Student from "./pages/Student";
-import Certificate from "./pages/Certificate";
+
 import AdminLogin from "./pages/AdminLogin";
 import ProtectedRoute from "./components/ProtectedRoute";
+import AddSuccessStory from "./pages/AddSuccessStory";
+
 
 function Layout({ children, onSearch }) {
   return (
@@ -52,7 +56,9 @@ function AppWrapper() {
                     <Route path="/" element={<Dashboard />} />
                     <Route path="/courses" element={<Courses />} />
                     <Route path="/student" element={<Student searchTerm={searchTerm} />} />
-                    <Route path="/certificate" element={<Certificate />} />
+                   <Route path="/add-facility" element={<AddFacility />} />
+                    <Route path="/add-success-story" element={<AddSuccessStory />} />
+                    <Route path="/courseForm" element={<CourseForm />} />
                   </Routes>
                 </Layout>
               )}

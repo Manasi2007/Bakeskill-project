@@ -1,118 +1,147 @@
-/* BANNER */
+/* ================= BANNER ================= */
 
 .courses-banner{
-height:60vh;
-background-size:cover;
-background-position:center;
-display:flex;
-align-items:center;
-justify-content:center;
-position:relative;
-animation:slideDown 1.5s ease;
+  height:60vh;
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+
+  animation:slideDown 1.5s ease;
 }
 
 .courses-banner::after{
-content:"";
-position:absolute;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:rgba(0,0,0,0.45);
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
 }
 
 .banner-content{
-position:relative;
-z-index:2;
-color:white;
-text-align:center;
-animation:fadeIn 2s ease;
+  position:relative;
+  z-index:2;
+  color:white;
+  text-align:center;
+
+  animation:fadeIn 2s ease;
 }
 
 .banner-content h1{
-font-size:50px;
-font-weight:bold;
+  font-size:50px;
+  font-weight:bold;
+  letter-spacing:1px;
 }
 
 .banner-content p{
-font-size:18px;
-opacity:0.9;
+  font-size:18px;
+  opacity:0.9;
 }
 
 
-/* CARDS */
+/* ================= CARDS ================= */
 
 .course-card{
-border:none !important;
-border-radius:18px;
-overflow:hidden;
-box-shadow:0 10px 25px rgba(0,0,0,0.15);
-transition:all 0.3s ease;
-background:white;
-padding:10px;
+  border:none !important;
+  border-radius:18px !important;
+  overflow:hidden;
+  background:white;
+
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+
+  transition:all 0.3s ease;
 }
 
 .course-card:hover{
-transform:translateY(-10px);
-box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  transform:translateY(-10px);
+
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
 }
 
 
-/* IMAGE */
-
-.img-box{
-padding:10px;
-}
+/* ================= IMAGE ================= */
 
 .course-img{
-height:180px;
-object-fit:cover;
-border-radius:12px;
-transition:0.4s;
+  height:180px;
+  object-fit:cover;
+
+  transition:0.4s ease;
 }
 
 .course-card:hover .course-img{
-transform:scale(1.05);
+  transform:scale(1.05);
 }
 
 
-/* BUTTON */
+/* ================= BUTTON ================= */
 
 .course-btn{
-background:#e85d25 !important;
-border:none !important;
-color:white !important;
-padding:8px 18px;
-border-radius:8px;
-font-weight:500;
-margin-top:auto;
-transition:0.3s;
+  background:#cf4f1d !important;
+  border:none !important;
+  color:white !important;
+
+  padding:8px 18px;
+  border-radius:8px;
+
+  font-weight:500;
+
+  transition:0.3s ease;
 }
 
 .course-btn:hover{
-background:#cf4f1d !important;
-transform:scale(1.05);
+  background:#a93e16 !important;
+
+  color:white !important;
+
+  transform:scale(1.05);
 }
 
 
-/* ANIMATIONS */
+/* ================= ANIMATIONS ================= */
 
 @keyframes slideDown{
-from{
-transform:translateY(-60px);
-opacity:0;
-}
-to{
-transform:translateY(0);
-opacity:1;
-}
+
+  from{
+    transform:translateY(-60px);
+    opacity:0;
+  }
+
+  to{
+    transform:translateY(0);
+    opacity:1;
+  }
 }
 
 @keyframes fadeIn{
-from{
-opacity:0;
+
+  from{
+    opacity:0;
+  }
+
+  to{
+    opacity:1;
+  }
 }
-to{
-opacity:1;
-}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+  .banner-content h1{
+    font-size:35px;
+  }
+
+  .banner-content p{
+    font-size:15px;
+  }
+
+  .course-img{
+    height:160px;
+  }
 }

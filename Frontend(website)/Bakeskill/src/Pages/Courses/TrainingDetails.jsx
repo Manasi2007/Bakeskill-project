@@ -60,7 +60,7 @@ return(
 
 <h4>Course Fees</h4>
 
-<h2>₹5500/-</h2>
+<h2>₹6000/-</h2>
 
 <p>Including GST & Registration</p>
 

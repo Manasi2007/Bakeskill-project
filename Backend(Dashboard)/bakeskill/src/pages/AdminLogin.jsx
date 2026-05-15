@@ -4,24 +4,28 @@ import { useNavigate } from "react-router-dom";
 function AdminLogin() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+
   const navigate = useNavigate();
 
   const handleLogin = (e) => {
     e.preventDefault();
 
-    // 🔐 simple admin check
+    // 🔐 Admin Login Check
     if (username === "admin" && password === "admin@123") {
-      localStorage.setItem("isAdmin", "true");
-      navigate("/"); // dashboard la redirect
+      // sessionStorage use kelay
+      sessionStorage.setItem("isAdmin", "true");
+
+      // dashboard page la redirect
+      navigate("/");
     } else {
-      alert("Wrong username or password 😤");
+      alert("Wrong Username or Password 😤");
     }
   };
 
   return (
     <div style={styles.container}>
       <form onSubmit={handleLogin} style={styles.box}>
-        <h2 style={{ marginBottom: "20px" }}>Admin Login 🔐</h2>
+        <h2 style={styles.heading}>Admin Login 🔐</h2>
 
         <input
           type="text"
@@ -49,7 +53,7 @@ function AdminLogin() {
 
 export default AdminLogin;
 
-// 🎨 simple styling
+// 🎨 Styling
 const styles = {
   container: {
     height: "100vh",
@@ -58,28 +62,39 @@ const styles = {
     alignItems: "center",
     background: "#f5f5f5",
   },
+
   box: {
+    width: "350px",
     background: "#fff",
-    padding: "30px",
-    borderRadius: "10px",
-    boxShadow: "0 0 10px rgba(0,0,0,0.1)",
-    width: "300px",
+    padding: "35px",
+    borderRadius: "12px",
+    boxShadow: "0 0 15px rgba(0,0,0,0.1)",
     textAlign: "center",
   },
+
+  heading: {
+    marginBottom: "25px",
+    color: "#333",
+  },
+
   input: {
     width: "100%",
-    padding: "10px",
-    margin: "10px 0",
-    borderRadius: "5px",
+    padding: "12px",
+    marginBottom: "15px",
     border: "1px solid #ccc",
+    borderRadius: "6px",
+    fontSize: "15px",
+    outline: "none",
   },
+
   button: {
     width: "100%",
-    padding: "10px",
+    padding: "12px",
     background: "#ff7a00",
     color: "#fff",
     border: "none",
-    borderRadius: "5px",
+    borderRadius: "6px",
+    fontSize: "16px",
     cursor: "pointer",
   },
 };

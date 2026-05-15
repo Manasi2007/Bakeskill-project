@@ -11,19 +11,33 @@ function Dashboard({ searchTerm = "" }) {
 
   const navigate = useNavigate();
 
-  // 🔐 Check login first
+  // 🔐 Login Check
   useEffect(() => {
-    const isAdmin = localStorage.getItem("isAdmin");
+    const isAdmin = sessionStorage.getItem("isAdmin");
 
+    // ❌ login nasel tr login page
     if (!isAdmin) {
-      navigate("/login"); // ❌ not logged in
+      navigate("/admin-login");
     }
+
+    // 🔥 refresh kel ki logout
+    const handleBeforeUnload = () => {
+      sessionStorage.removeItem("isAdmin");
+    };
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
   }, [navigate]);
 
-  // 📡 Fetch data
+  // 📡 Fetch Students
   const fetchStudents = async () => {
     try {
-      const res = await axios.get("http://localhost:8000/api/admission");
+      const res = await axios.get(
+        "http://localhost:8000/api/admission"
+      );
 
       console.log("API RESPONSE:", res.data);
 
@@ -46,24 +60,31 @@ function Dashboard({ searchTerm = "" }) {
     fetchStudents();
   }, []);
 
-  // 🔍 Filter logic
+  // 🔍 Search Filter
   const filteredStudents = students.filter((s) => {
     const name = s.nameEnglish || "";
-    return name.toLowerCase().includes(searchTerm.toLowerCase());
+    return name
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
   });
 
   return (
-    <div>
-      <h2>Dashboard</h2>
+    <div style={{ padding: "20px" }}>
+      <h2>Dashboard 📊</h2>
 
       {/* ⏳ Loading */}
       {loading ? (
         <h3>Loading data... ⏳</h3>
       ) : filteredStudents.length === 0 ? (
-        <h3 style={{ color: "red" }}>No students found 😢</h3>
+        <h3 style={{ color: "red" }}>
+          No students found 😢
+        </h3>
       ) : (
         <>
-          <DashboardCards totalStudents={filteredStudents.length} />
+          <DashboardCards
+            totalStudents={filteredStudents.length}
+          />
+
           <MonthlyChart students={filteredStudents} />
         </>
       )}

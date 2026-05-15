@@ -25,11 +25,16 @@ function Sidebar() {
           </NavLink>
         </li>
 
-        <li>
-          <NavLink to="/certificate" className="link">
-            Certificate
+        <NavLink to="/add-facility" className="link">
+  Add Facility
+</NavLink>
+
+         <li>
+          <NavLink to="/add-success-story" className="link">
+            Success Story
           </NavLink>
         </li>
+        
       </ul>
     </div>
   );

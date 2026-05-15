@@ -1,3 +1,7 @@
+// ============================================================
+// FILE 1: Facilities.jsx  — navigate madhe key use karo
+// ============================================================
+
 import React, { useState } from "react";
 import "../assets/CSS/Facilities.css";
 import { useNavigate } from "react-router-dom";
@@ -9,17 +13,18 @@ import industry from "../assets/images/Facilities/industryvisit.jpg";
 import certificate from "../assets/images/Facilities/certificate.jpg";
 import bakerylab from "../assets/images/Facilities/bakerylab.jpg";
 import hostel from "../assets/images/Facilities/hostel.jpg";
+
 const Facilities = () => {
   const [hideText, setHideText] = useState(false);
   const navigate = useNavigate();
 
   const facilitiesData = [
-    { img: trainer, title: "Expert Trainers", desc: "Professional baking guidance" },
-    { img: training, title: "Practical Training", desc: "Hands-on baking practice" },
-    { img: industry, title: "Industry Visit", desc: "Real industry exposure" },
-    { img: certificate, title: "Certificate", desc: "Recognized certification" },
-    { img: bakerylab, title: "Modern Lab", desc: "Advanced bakery lab" },
-    { img: hostel, title: "Hostel Facility", desc: "Comfortable student stay" }
+    { img: trainer,     title: "Expert Trainers",   desc: "Professional baking guidance", key: "expert_trainers"    },
+    { img: training,    title: "Practical Training", desc: "Hands-on baking practice",    key: "practical_training" },
+    { img: industry,    title: "Industry Visit",     desc: "Real industry exposure",       key: "industry_visit"     },
+    { img: certificate, title: "Certificate",        desc: "Recognized certification",     key: "certificate"        },
+    { img: bakerylab,   title: "Modern Lab",         desc: "Advanced bakery lab",          key: "modern_lab"         },
+    { img: hostel,      title: "Hostel Facility",    desc: "Comfortable student stay",     key: "hostel_facility"    },
   ];
 
   return (
@@ -27,12 +32,8 @@ const Facilities = () => {
       <div className="fac-page-circle">
 
         {/* Center */}
-        <div 
-          className="fac-page-center"
-          onClick={() => setHideText(!hideText)}
-        >
+        <div className="fac-page-center" onClick={() => setHideText(!hideText)}>
           <img src={center} alt="" />
-
           {!hideText && (
             <div className="fac-page-title">
               <h2>Our Facilities</h2>
@@ -44,7 +45,7 @@ const Facilities = () => {
         {/* Cards */}
         {facilitiesData.map((item, i) => (
           <div className={`fac-page-card fac-page-card-${i}`} key={i}>
-            
+
             <img src={item.img} alt="" />
 
             <div className="fac-page-overlay">
@@ -55,9 +56,10 @@ const Facilities = () => {
               <p>{item.desc}</p>
             </div>
 
-            <button 
+            {/* ✅ FIX: item.title cha nahi, item.key use karo */}
+            <button
               className="fac-page-btn"
-              onClick={() => navigate(`/facility/${item.title}`)}
+              onClick={() => navigate(`/Facility/${item.key}`)}
             >
               Visit
             </button>
@@ -75,3 +77,5 @@ const Facilities = () => {
 };
 
 export default Facilities;
+
+

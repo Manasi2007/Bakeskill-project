@@ -23,7 +23,7 @@ function NavbarComponent() {
             <Nav.Link as={Link} to="/facilities" className="nav-link-savora">Facilities</Nav.Link>
             <Nav.Link as={Link} to="/contact" className="nav-link-savora">Contact</Nav.Link>
             
-            <Link to="/AdmissionForm">
+            <Link to="/admission">
             <Button className="apply-btn">
                 Apply Now
                     </Button>
